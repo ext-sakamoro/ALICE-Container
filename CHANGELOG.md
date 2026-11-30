@@ -4,6 +4,9 @@ All notable changes to ALICE-Container will be documented in this file.
 
 ## [Unreleased]
 
+### Security
+- 依存: alice-sign を 0.2 に上げた (ed25519-dalek 3 / curve25519-dalek 5.1.0) RUSTSEC-2026-0620 (curve25519-dalek 4.x の AVX-512 backend の scalar 乗算) の版を解決から外す 鍵・署名の byte 列は同じ (alice-sign の golden で固定)
+
 ### Changed
 - 依存: feature `db` の alice-db を 0.7 に (展開は上限付き、blob の圧縮値に長さを記録、config は non_exhaustive) この crate は config を struct literal で作らないので code の変更なし
 - CI: 共有の `advisory_hold_guard` (試験も) と `.github/actions/alice-siblings` を新しい版にした `deny.toml` は `unused-ignored-advisory = "deny"`
